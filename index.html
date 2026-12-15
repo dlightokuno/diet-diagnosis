@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>あなたの痩せ方取扱説明書｜D/LIGHT GYM</title>
+<meta name="description" content="15の質問で、あなたの生活習慣の傾向と合ったダイエット方法がわかる無料診断。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&family=Zen+Old+Mincho:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F0EA;--paper:#FBF8F4;--ink:#2E2A27;--ink-soft:#6E655E;--line:#DCD3C9;
+  --rose:#A0625A;--rose-soft:#E9D6D1;--gold:#B0904F;
+  --serif:"Cormorant Garamond","Zen Old Mincho",serif;
+  --mincho:"Zen Old Mincho",serif;
+  --gothic:"Zen Kaku Gothic New",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--gothic);font-size:15px;line-height:1.9;
+  word-break:keep-all;overflow-wrap:anywhere;line-break:strict;min-height:100vh}
+.wrap{max-width:460px;margin:0 auto;padding:40px 24px 64px}
+.brand{font-family:var(--serif);letter-spacing:.24em;font-size:12px;color:var(--ink-soft);text-align:center}
+h1{font-family:var(--mincho);font-weight:500;font-size:25px;line-height:1.6;text-align:center;margin:18px 0 8px}
+.lead{text-align:center;color:var(--ink-soft);font-size:13px}
+.rule{width:32px;height:1px;background:var(--gold);margin:28px auto}
+p+p{margin-top:1em}
+.meta{display:flex;justify-content:center;gap:24px;font-size:13px;color:var(--ink-soft);margin-top:20px}
+.note{font-size:11.5px;color:var(--ink-soft);line-height:1.8;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
+.btn{display:block;width:100%;border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+  font:inherit;font-size:15px;letter-spacing:.06em;padding:15px 16px;margin-top:12px;cursor:pointer;
+  text-align:center;text-decoration:none;border-radius:2px;-webkit-tap-highlight-color:transparent}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.rose{background:var(--rose);border-color:var(--rose)}
+.btn.text{border:none;background:none;color:var(--ink-soft);font-size:13px;text-decoration:underline;padding:10px}
+.btn:active{opacity:.75}
+.actions{margin-top:32px}
+/* 質問 */
+.progress{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);color:var(--ink-soft)}
+.progress b{font-size:28px;font-weight:500;color:var(--ink)}
+.bar{height:2px;background:var(--line);margin:10px 0 36px}
+.bar i{display:block;height:100%;background:var(--rose);transition:width .3s}
+.q{font-family:var(--mincho);font-size:20px;line-height:1.75;min-height:5.4em}
+.choices{margin-top:28px}
+.choice{display:block;width:100%;text-align:left;font:inherit;font-size:15px;color:var(--ink);background:var(--paper);
+  border:1px solid var(--line);padding:16px 18px;margin-top:10px;border-radius:2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.choice.on{border-color:var(--rose);background:var(--rose-soft)}
+.back{margin-top:24px}
+/* 結果 */
+.kicker{font-size:12px;letter-spacing:.2em;color:var(--rose);text-align:center}
+.typename{font-family:var(--mincho);font-weight:500;font-size:24px;text-align:center;line-height:1.6;margin-top:6px}
+.catch{text-align:center;font-family:var(--mincho);font-size:16px;margin-top:14px}
+.portrait{display:none;width:120px;height:120px;margin:20px auto 0;border-radius:50%;object-fit:cover}
+.card{background:var(--paper);padding:28px 22px;margin-top:28px;border-radius:2px}
+.card h2{font-family:var(--mincho);font-weight:500;font-size:16px;margin-bottom:16px;letter-spacing:.04em}
+.score{margin-top:14px}
+.score .row{display:flex;justify-content:space-between;font-size:13px}
+.score .row span:last-child{font-family:var(--serif);font-size:16px}
+.score .track{height:6px;background:var(--bg);margin-top:4px}
+.score .track i{display:block;height:100%;background:var(--ink-soft)}
+.score.main .track i{background:var(--rose)}
+.score small{font-size:11px;color:var(--ink-soft)}
+.sub{font-size:13px;color:var(--ink-soft);text-align:center;margin-top:16px}
+dl dt{font-size:13px;color:var(--rose);margin-top:18px}
+dl dt:first-child{margin-top:0}
+dl dd{margin-top:2px}
+.closing{font-family:var(--mincho);font-size:16px;line-height:1.9;text-align:center;margin-top:24px}
+.divider{height:1px;background:var(--line);margin:28px 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+
+<script>
+/* ===== 設定（差し替えはここだけ） ===== */
+const BOOKING_URL = "https://book.squareup.com/appointments/jqg8slb8u0tfya/location/L7PXPNPQZ5DK2/services/DS5GKGL3V32YYJWJ65FOD5EP";
+const CONSULT_URL = "https://line.me/R/oaMessage/@665ilnvz/?" + encodeURIComponent("ダイエット診断の結果について、自分に合った方法を相談したいです。");
+/* タイプ別キャラクター画像：後から追加する場合は "images/A.png" のように入れる */
+const TYPE_IMAGES = {A:"",B:"",C:"",D:"",E:"",F:"",G:""};
+const STORE_KEY = "dlight_diet_v1";
+
+const CHOICES = [["とても当てはまる",3],["やや当てはまる",2],["あまり当てはまらない",1],["全く当てはまらない",0]];
+const QUESTIONS = [
+ ["お菓子や甘い飲み物を口にすることが多い","A"],
+ ["お腹いっぱいになるまで食べることが多い","A"],
+ ["外食や飲酒、脂っこい食事が多い","A"],
+ ["食事の時間が不規則になりやすい","B"],
+ ["食事を抜いた反動で食べすぎることがある","B"],
+ ["ご飯・パン・麺類だけで食事を済ませることが多い","B"],
+ ["1日の大半を座って過ごしている","C"],
+ ["徒歩よりも車や電車、エスカレーターを利用することが多い","C"],
+ ["筋力トレーニングをほとんどしていない","D"],
+ ["肉・魚・卵・大豆製品を十分に食べていないと感じる","D"],
+ ["睡眠時間が6時間未満になることが多い","E"],
+ ["朝起きても疲れが残っている","E"],
+ ["ストレスを感じると食べたくなる","E"],
+ ["過去にダイエットとリバウンドを繰り返している","F"],
+ ["一度食べすぎると、ダイエットを諦めてしまう","F"],
+];
+const CATS = ["A","B","C","D","E","F"];
+const TYPES = {
+ A:{name:"無意識カロリーオーバータイプ",short:"カロリーオーバー",catch:"食べていないつもりが落とし穴！？",
+  feat:"あなたは、知らず知らずのうちに間食や飲み物、食事量によって摂取エネルギーが多くなっている可能性があります。",
+  meal:"飲み物や間食も含めて3日間の食事記録をつけましょう。",ex:"ウォーキングと筋力トレーニングを組み合わせましょう。",
+  life:"甘い飲み物や無意識の間食を見直しましょう。",avoid:"極端に食事量を減らすこと。",top:"摂取エネルギーを把握すること。",
+  close:"あなたに必要なのは、食べない努力ではなく、食べ方を知ることです。"},
+ B:{name:"食欲ジェットコースタータイプ",short:"食欲ジェットコースター",catch:"食欲に振り回されていませんか？",
+  feat:"あなたは、食事時間や栄養バランスの乱れによって、強い空腹や食べすぎが起きている可能性があります。",
+  meal:"主食・主菜・副菜を組み合わせましょう。",ex:"食後10〜15分のウォーキングを取り入れましょう。",
+  life:"食事の時間をなるべく一定にしましょう。",avoid:"食事抜きや極端な糖質制限。",top:"食事リズムを整えること。",
+  close:"食欲を我慢するよりも、食欲が乱れにくい生活を作りましょう。"},
+ C:{name:"省エネ生活タイプ",short:"省エネ生活",catch:"食べる量より、動く量に原因があるかも？",
+  feat:"あなたは、座っている時間が長く、日常生活での活動量が少ない傾向にあります。",
+  meal:"活動量に合った食事量を意識しましょう。",ex:"体力に合わせて、今より1日1,000〜2,000歩多く歩きましょう。",
+  life:"30分ごとを目安に座りっぱなしを中断しましょう。",avoid:"食事制限だけに頼ること。",top:"日常生活での活動量を増やすこと。",
+  close:"運動を頑張るだけではなく、自然と体を動かす生活を作りましょう。"},
+ D:{name:"筋肉づくり不足タイプ",short:"筋肉づくり不足",catch:"体重は落ちても見た目が変わらない？",
+  feat:"あなたは、筋肉への刺激やタンパク質摂取が不足している可能性があります。",
+  meal:"毎食、肉・魚・卵・大豆製品などを取り入れましょう。",ex:"週2〜3回を目安に筋力トレーニングを行いましょう。",
+  life:"十分な睡眠と休養を確保しましょう。",avoid:"過度な食事制限。",top:"筋肉を維持しながら体を引き締めること。",
+  close:"体重を落とすだけではなく、引き締まった体を作ることを目指しましょう。"},
+ E:{name:"お疲れストレスタイプ",short:"お疲れストレス",catch:"頑張る前に、休むことが必要かも？",
+  feat:"あなたは、睡眠不足やストレス、疲労によって食欲や活動量をコントロールしづらくなっている可能性があります。",
+  meal:"食事を抜かず、バランスよく食べましょう。",ex:"ストレッチや軽いウォーキングから始めましょう。",
+  life:"睡眠・入浴・休養を大切にしましょう。",avoid:"疲労が強い状態での無理な運動。",top:"疲労回復と睡眠。",
+  close:"もっと頑張ることではなく、頑張れる体を取り戻すことから始めましょう。"},
+ F:{name:"頑張りすぎリバウンドタイプ",short:"頑張りすぎリバウンド",catch:"100点を目指すことが失敗の原因かも？",
+  feat:"あなたは、ダイエットに真剣に取り組む一方で、無理な制限や完璧主義によって継続が難しくなっている可能性があります。",
+  meal:"好きな食べ物も適量楽しみましょう。",ex:"無理なく続けられる頻度で行いましょう。",
+  life:"達成できる小さな目標を設定しましょう。",avoid:"0か100かで考えること。",top:"ダイエットを習慣化すること。",
+  close:"100点のダイエットを1ヶ月続けるよりも、70点のダイエットを1年間続けることを目指しましょう。"},
+ G:{name:"バランス良好タイプ",short:"バランス良好",catch:"今の良い習慣を大切にしましょう！",
+  feat:"あなたの回答からは、生活習慣に大きな偏りは見られませんでした。\n現在の良い習慣を維持しながら、目標や体調に合わせて食事・運動・休養を調整しましょう。\n必ずしも体重を減らす必要はありません。体重だけではなく、体力や体調、生活の充実度も大切にしましょう。"},
+};
+
+/* ===== 判定（確定的な計算） ===== */
+function score(answers){
+  const got={},max={};
+  CATS.forEach(c=>{got[c]=0;max[c]=0});
+  QUESTIONS.forEach(([,c],i)=>{max[c]+=3;got[c]+=answers[i]});
+  const s={};CATS.forEach(c=>s[c]=got[c]/max[c]*100);
+  return s;
+}
+function judge(s){
+  const top=Math.max(...CATS.map(c=>s[c]));
+  if(CATS.every(c=>s[c]<34)) return {main:["G"],sub:null};
+  const main=CATS.filter(c=>s[c]===top);
+  const rest=CATS.filter(c=>!main.includes(c));
+  let sub=null;
+  if(rest.length){
+    const second=Math.max(...rest.map(c=>s[c]));
+    if(second>=34) sub=rest.filter(c=>s[c]===second);
+  }
+  return {main,sub};
+}
+function priority(v){return v>=67?"高い":v>=34?"中程度":"低い"}
+
+/* ===== 保存 ===== */
+function load(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||null}catch(e){return null}}
+function save(st){try{localStorage.setItem(STORE_KEY,JSON.stringify(st))}catch(e){}}
+function fresh(){return {answers:Array(15).fill(null),idx:0,done:false,startedAt:new Date().toISOString(),completedAt:null}}
+let st=load();
+
+/* ===== 表示 ===== */
+const app=document.getElementById("app");
+const esc=t=>t.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+/* 文節の切れ目に <wbr> を入れる（ひらがなの後に漢字・カタカナ等が続く所と、句読点の後） */
+const jp=t=>esc(t).replace(/([ぁ-んー]+)(?=[一-龯々ァ-ヶ0-9A-Za-z「（])/g,"$1<wbr>").replace(/([、。！？])/g,"$1<wbr>").replace(/\n/g,"<br>");
+const toTop=()=>window.scrollTo(0,0);
+
+function viewStart(){
+  let actions;
+  if(st&&st.done){
+    actions=`<button class="btn" data-a="last">前回の診断結果を見る</button>
+             <button class="btn ghost" data-a="restart">もう一度診断する</button>`;
+  }else if(st&&st.answers.some(v=>v!==null)){
+    const n=st.answers.filter(v=>v!==null).length;
+    actions=`<p class="lead">前回の続き（${n}問回答済み）があります。</p>
+             <button class="btn" data-a="resume">続きから再開する</button>
+             <button class="btn ghost" data-a="restart">最初からやり直す</button>
+             <button class="btn text" data-a="quit">診断を終了する</button>`;
+  }else{
+    actions=`<button class="btn" data-a="restart">診断を始める</button>`;
+  }
+  app.innerHTML=`
+  <div class="brand">D/LIGHT GYM</div>
+  <h1>あなたの<wbr>痩せ方<wbr>取扱説明書</h1>
+  <div class="rule"></div>
+  <p>${jp("頑張っているのになかなか痩せない。")}<br>${jp("何から始めたらいいかわからない。")}<br>${jp("ダイエットをしても続かない。")}</p>
+  <p>${jp("そんなお悩みはありませんか？")}</p>
+  <p>${jp("15の質問に答えるだけで、あなたの生活習慣の傾向と、自分に合ったダイエット方法がわかります。")}</p>
+  <div class="meta"><span>所要時間 約3分</span><span>無料診断</span></div>
+  <p class="lead" style="margin-top:20px">${jp("直近1ヶ月の生活を振り返りながら回答してください。")}</p>
+  <div class="actions">${actions}</div>
+  <p class="note">${jp("※一般成人向けの生活習慣チェックです。医学的な診断ではありません。回答はこの端末の中だけに保存され、どこにも送信されません。")}<br>${jp("※未成年の方、妊娠中・授乳中の方、低体重の方、食事や体重のことで悩みが強い方は、減量を目的にせず、医師などの専門家にご相談ください。")}</p>`;
+  toTop();
+}
+
+let busy=false;
+function viewQuestion(){
+  const i=st.idx,[text]=QUESTIONS[i],cur=st.answers[i];
+  app.innerHTML=`
+  <div class="progress"><span><b>Q${i+1}</b> / 15</span><span class="brand">D/LIGHT GYM</span></div>
+  <div class="bar"><i style="width:${(i)/15*100}%"></i></div>
+  <p class="q">${jp(text)}</p>
+  <div class="choices">${CHOICES.map(([l,v])=>`<button class="choice${cur===v?" on":""}" data-v="${v}">${l}</button>`).join("")}</div>
+  <div class="back">${i>0?`<button class="btn text" data-a="prev">← 前の質問に戻る</button>`:`<button class="btn text" data-a="home">← はじめに戻る</button>`}</div>`;
+  busy=false;toTop();
+}
+function answer(v){
+  if(busy) return; busy=true;            /* 連打しても1回だけ */
+  st.answers[st.idx]=v;                  /* 上書きなので二重加算しない */
+  app.querySelectorAll(".choice").forEach(b=>b.classList.toggle("on",+b.dataset.v===v));
+  const first=st.answers.findIndex(x=>x===null);
+  if(first===-1){
+    st.done=true;st.completedAt=new Date().toISOString();save(st);
+    setTimeout(viewResult,220);
+  }else{
+    st.idx=st.idx<14&&st.answers[st.idx+1]===null?st.idx+1:first;save(st);
+    setTimeout(viewQuestion,220);
+  }
+}
+
+function block(c){
+  const t=TYPES[c];
+  return `<dl>
+   <dt>🍽 食事</dt><dd>${jp(t.meal)}</dd>
+   <dt>🏃 運動</dt><dd>${jp(t.ex)}</dd>
+   <dt>🌱 生活習慣</dt><dd>${jp(t.life)}</dd>
+   <dt>⚠️ 避けたい行動</dt><dd>${jp(t.avoid)}</dd>
+   <dt>🎯 最優先事項</dt><dd>${jp(t.top)}</dd></dl>`;
+}
+function viewResult(){
+  const s=score(st.answers),{main,sub}=judge(s),isG=main[0]==="G",multi=main.length>1;
+  const head=main.map(c=>TYPES[c]);
+  const img=main.length===1&&TYPE_IMAGES[main[0]]?`<img class="portrait" style="display:block" src="${TYPE_IMAGES[main[0]]}" alt="">`:"";
+  const bars=CATS.map(c=>{const v=Math.round(s[c]);return `
+   <div class="score${main.includes(c)?" main":""}"><div class="row"><span>${TYPES[c].short}</span><span>${v}</span></div>
+   <div class="track"><i style="width:${v}%"></i></div><small>改善優先度：${priority(s[c])}</small></div>`}).join("");
+  const body=isG?`<div class="card"><h2>タイプの特徴</h2><p>${jp(TYPES.G.feat)}</p></div>`
+   :main.map(c=>`<div class="card">${multi?`<p class="kicker" style="text-align:left">${TYPES[c].name}</p>`:""}
+      <h2>タイプの特徴</h2><p>${jp(TYPES[c].feat)}</p><div class="divider"></div>
+      <h2>あなたにおすすめの改善方法</h2>${block(c)}
+      <p class="closing">${jp(TYPES[c].close)}</p></div>`).join("");
+  app.innerHTML=`
+  <div class="brand">D/LIGHT GYM</div>
+  <p class="kicker" style="margin-top:24px">診断結果${multi?"（複合タイプ）":""}</p>
+  ${img}
+  <h2 class="typename">${head.map(t=>jp(t.name)).join("<br>＋<br>")}</h2>
+  <p class="catch">${head.map(t=>"【"+jp(t.catch)+"】").join("<br>")}</p>
+  ${sub?`<p class="sub">サブタイプ：${sub.map(c=>TYPES[c].name).join("・")}</p>`:""}
+  <div class="card"><h2>6つの傾向スコア</h2>${bars}</div>
+  ${body}
+  <div class="card">
+   <h2>D/LIGHT GYMより</h2>
+   <p>${jp("診断お疲れさまでした！")}</p>
+   <p>${jp("ダイエットは、誰もが同じ方法で成功するわけではありません。")}<br>${jp("大切なのは、今の自分の状態を知り、自分に合った方法を見つけることです。")}</p>
+   <p>${jp("D/LIGHT GYMでは、運動・食事・休養を総合的にサポートし、一人ひとりに合った体づくりをご提案しています。")}</p>
+   <p>${jp("「自分の場合は何から始めたらいい？」")}<br>${jp("そんな方は、お気軽にご相談ください。")}</p>
+   <div class="actions">
+    <a class="btn rose" href="${CONSULT_URL}">自分に合った方法を相談する</a>
+    <a class="btn" href="${BOOKING_URL}" target="_blank" rel="noopener">体験トレーニングを予約する</a>
+    <button class="btn ghost" data-a="restart">もう一度診断する</button>
+   </div>
+  </div>
+  <p class="note">${jp("※この診断は生活習慣の自己チェックであり、医学的な診断ではありません。代謝や血糖値、ホルモン、筋肉量などを判定するものではなく、効果を保証するものでもありません。")}<br>${jp("※未成年の方、妊娠中・授乳中の方、低体重の方、食事や体重のことで悩みが強い方は、減量を目的にせず、医師などの専門家にご相談ください。")}</p>`;
+  toTop();
+}
+
+app.addEventListener("click",e=>{
+  const c=e.target.closest(".choice");if(c){answer(+c.dataset.v);return}
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const a=b.dataset.a;
+  if(a==="restart"){st=fresh();save(st);viewQuestion()}
+  else if(a==="resume"){const f=st.answers.findIndex(x=>x===null);st.idx=f===-1?14:f;viewQuestion()}
+  else if(a==="quit"){localStorage.removeItem(STORE_KEY);st=null;viewStart()}
+  else if(a==="last"){viewResult()}
+  else if(a==="prev"){st.idx--;save(st);viewQuestion()}
+  else if(a==="home"){viewStart()}
+});
+
+/* テスト用に判定関数を公開 */
+window.__diet={score,judge,priority};
+if(st&&!Array.isArray(st.answers)) st=null;
+viewStart();
+</script>
+</body>
+</html>
